@@ -314,8 +314,11 @@ else
         PAGER_CMD="less -R"
     fi
 
-    # Build numbered list
-    mapfile -t FILES_ARR <<< "$CHANGED_FILES"
+    # Build numbered list (portable for bash 3.2 / macOS)
+    FILES_ARR=()
+    while IFS= read -r line; do
+        [ -n "$line" ] && FILES_ARR+=("$line")
+    done <<< "$CHANGED_FILES"
     TOTAL=${#FILES_ARR[@]}
     echo -e "${CYAN}${TOTAL} file(s) changed by Developer.${NC}"
     echo ""
